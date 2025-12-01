@@ -20,11 +20,11 @@ func New_task_service() (*Task_service, error) {
 
 	Client, err := mongo.Connect(context.TODO(), ClientOpttions)
 	if err != nil {
-		return &task_service, fmt.Errorf("failed connection to the database")
+		return nil, fmt.Errorf("failed connection to the database")
 	}
 	err = Client.Ping(context.TODO(), nil)
 	if err != nil {
-		return &task_service, fmt.Errorf("database not responding")
+		return nil, fmt.Errorf("database not responding")
 	}
 	task_service.db = Client.Database("TaskManagerMongodb")
 	return &task_service, nil
@@ -106,7 +106,7 @@ func (serv *Task_service) UpdateTask(task models.Task) error {
 	return nil
 }
 
-func (serv *Task_service) Disconnect() error {
+func (serv *Task_service) Disconnect1() error {
 	err := serv.db.Client().Disconnect(context.TODO())
 	if err != nil {
 		return fmt.Errorf("failed deconnection from the database")
